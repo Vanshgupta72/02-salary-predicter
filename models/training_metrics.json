@@ -1,0 +1,16 @@
+{
+  "rows": 30,
+  "train_rows": 24,
+  "test_rows": 6,
+  "mae": 6286.453830757745,
+  "mse": 49830096.855908394,
+  "rmse": 7059.04362190151,
+  "r2": 0.9024461774180497,
+  "slope": 9423.815323030976,
+  "intercept": 24380.201479473704,
+  "feature": "YearsExperience",
+  "target": "Salary",
+  "training_experience_min": 1.2000000000000002,
+  "training_experience_max": 10.6,
+  "random_state": 42
+}
