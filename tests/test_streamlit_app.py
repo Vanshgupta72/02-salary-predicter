@@ -19,7 +19,7 @@ class SalaryStreamlitAppTests(unittest.TestCase):
 
         self.assertFalse(app.exception)
         self.assertEqual(len(app.metric), 1)
-        self.assertIn("Predicted salary", app.metric[0].label.lower())
+        self.assertIn("predicted salary", app.metric[0].label.lower())
 
 
 if __name__ == "__main__":
