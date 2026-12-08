@@ -1,5 +1,7 @@
 # Salary Predictor
 
+[![CI](https://github.com/Vanshgupta72/02-salary-predicter/actions/workflows/ci.yml/badge.svg)](https://github.com/Vanshgupta72/02-salary-predicter/actions/workflows/ci.yml)
+
 A small, reproducible machine-learning project that predicts a salary estimate from years of experience using **Linear Regression** and a Streamlit interface.
 
 ## Project structure
