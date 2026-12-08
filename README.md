@@ -4,6 +4,24 @@
 
 A small, reproducible machine-learning project that predicts a salary estimate from years of experience using **Linear Regression** and a Streamlit interface.
 
+## Workflow architecture
+
+```mermaid
+flowchart TD
+    A[Salary dataset CSV] --> B[src/data.py: load and validate]
+    B --> C[train.py: reproducible holdout split]
+    C --> D[src/modeling.py: Linear Regression]
+    D --> E[Model artifact and training metrics]
+    E --> F[app.py: Streamlit interface]
+    F --> G[Experience input validation]
+    G --> H[Salary estimate in dataset units]
+    I[Unit tests] --> B
+    I --> D
+    I --> F
+```
+
+The application uses one input feature (`YearsExperience`) and predicts the dataset's `Salary` target. The diagram describes the repository's local training and inference workflow; it does not imply a hosted API or production deployment.
+
 ## Project structure
 
 ```text
