@@ -1,4 +1,5 @@
 """Dataset loading and validation."""
+import numpy as np
 import pandas as pd
 from .config import DATA_PATH, FEATURE_NAME, TARGET_NAME
 
@@ -16,6 +17,8 @@ def load_dataset(path=DATA_PATH):
         df[col] = pd.to_numeric(df[col], errors="coerce")
     if df.isna().any().any():
         raise ValueError("Dataset contains missing or non-numeric values.")
+    if not np.isfinite(df[[FEATURE_NAME, TARGET_NAME]].to_numpy(dtype=float)).all():
+        raise ValueError("Dataset contains non-finite numeric values.")
     if not (df[FEATURE_NAME] >= 0).all():
         raise ValueError("YearsExperience cannot contain negative values.")
     if not (df[TARGET_NAME] > 0).all():
