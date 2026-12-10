@@ -36,6 +36,20 @@ class SalaryPredictorTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 predict_salary(model, value)
 
+    def test_prediction_rejects_non_numeric_and_boolean_inputs(self):
+        model, _ = train_model()
+        for value in (None, "not-a-number", True):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                predict_salary(model, value)
+
+    def test_dataset_rejects_infinite_numeric_values(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "invalid.csv"
+            pd.DataFrame({"YearsExperience": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+                          "Salary": [10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000, float("inf")]}).to_csv(path, index=False)
+            with self.assertRaisesRegex(ValueError, "non-finite"):
+                load_dataset(path)
+
     def test_prediction_in_training_range(self):
         model, _ = train_model()
         result = predict_salary(model, 5.0)
