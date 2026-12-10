@@ -50,11 +50,16 @@ def load_model(model_path=MODEL_PATH):
     return joblib.load(model_path)
 
 def predict_salary(model, years_experience):
-    value = float(years_experience)
+    if isinstance(years_experience, bool):
+        raise ValueError("Years of experience must be a finite number between 0 and 50.")
+    try:
+        value = float(years_experience)
+    except (TypeError, ValueError):
+        raise ValueError("Years of experience must be a finite number between 0 and 50.") from None
     if not np.isfinite(value) or value < 0 or value > 50:
         raise ValueError("Years of experience must be a finite number between 0 and 50.")
     import pandas as pd
     prediction = float(model.predict(pd.DataFrame({"YearsExperience": [value]}))[0])
-    if not np.isfinite(prediction):
-        raise ValueError("Model returned a non-finite prediction.")
+    if not np.isfinite(prediction) or prediction < 0:
+        raise ValueError("Model returned an invalid negative or non-finite salary prediction.")
     return prediction
